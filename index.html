@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Je Dessine ! 🎨</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ÉCRAN D'ACCUEIL -->
+  <div id="screen-home" class="screen active">
+    <div class="home-bg-circles">
+      <div class="circle c1"></div>
+      <div class="circle c2"></div>
+      <div class="circle c3"></div>
+    </div>
+    <div class="home-content">
+      <div class="logo-title">
+        <div class="logo-pencil">✏️</div>
+        <h1>Je Dessine !</h1>
+        <p class="subtitle">Apprends à dessiner pas à pas</p>
+      </div>
+
+      <!-- BARRE DE RECHERCHE -->
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Chercher un dessin..." oninput="filterDrawings()" />
+      </div>
+
+      <!-- FILTRES THÈMES -->
+      <div class="theme-filters" id="theme-filters">
+        <button class="theme-btn active" data-theme="tous" onclick="setTheme('tous', this)">🌟 Tous</button>
+        <button class="theme-btn" data-theme="animaux" onclick="setTheme('animaux', this)">🐾 Animaux</button>
+        <button class="theme-btn" data-theme="vehicules" onclick="setTheme('vehicules', this)">🚗 Véhicules</button>
+        <button class="theme-btn" data-theme="nature" onclick="setTheme('nature', this)">🌸 Nature</button>
+        <button class="theme-btn" data-theme="maison" onclick="setTheme('maison', this)">🏠 Maison</button>
+        <button class="theme-btn" data-theme="favoris" onclick="setTheme('favoris', this)">⭐ Favoris</button>
+      </div>
+
+      <!-- GRILLE DES DESSINS -->
+      <div class="drawings-grid" id="drawings-grid"></div>
+    </div>
+  </div>
+
+  <!-- ÉCRAN DE DESSIN -->
+  <div id="screen-draw" class="screen">
+    <div class="draw-header">
+      <button class="btn-back" onclick="goHome()">← Retour</button>
+      <h2 id="draw-title">Dessin</h2>
+      <button class="btn-fav" id="btn-fav" onclick="toggleFav()">⭐</button>
+    </div>
+
+    <div class="draw-area">
+      <div class="canvas-container">
+        <svg id="drawing-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div class="steps-panel">
+        <div class="steps-progress">
+          <span id="step-current">1</span>/<span id="step-total">1</span>
+        </div>
+        <div class="steps-dots" id="steps-dots"></div>
+        <p class="step-instruction" id="step-instruction">Commençons !</p>
+
+        <div class="draw-controls">
+          <button class="btn-prev" id="btn-prev" onclick="prevStep()" disabled>◀ Avant</button>
+          <button class="btn-next" id="btn-next" onclick="nextStep()">Suivant ▶</button>
+        </div>
+
+        <button class="btn-replay" onclick="replayAnimation()">🔄 Revoir</button>
+      </div>
+    </div>
+
+    <!-- CONFETTIS FIN -->
+    <div id="confetti-container"></div>
+    <div id="finish-overlay" class="finish-overlay hidden">
+      <div class="finish-card">
+        <div class="finish-emoji">🎉</div>
+        <h2>Bravo !</h2>
+        <p>Tu as réussi à dessiner !</p>
+        <button class="btn-home" onclick="goHome()">Choisir un autre dessin</button>
+        <button class="btn-again" onclick="restartDrawing()">Recommencer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="drawings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
